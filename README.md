@@ -80,4 +80,11 @@ newman run collection.json -r html
 
 ### 性能测试
 
-使用 JMeter 创建线程组（并发数参数化 10 / 50 / 100），对登录、数据写入接口加压，配置聚合报告监听器，输出结果详见 `performance-test/性能测试报告.md`。
+使用 JMeter 5.6.3 对用户信息查询、数据写入接口加压，并发数 10 / 50 / 100 参数化（`-Jthreads`），Ramp-Up 10s、每线程循环 10 次。仓库内提供两个可直接执行的脚本 `perf-user-query.jmx`、`perf-post-create.jmx`，支持非 GUI 命令行运行并生成 HTML 报告，详细数据与结论见 `performance-test/性能测试报告.md`。
+
+```powershell
+cd performance-test
+jmeter -n -t perf-user-query.jmx -Jthreads=50 -Jrampup=10 -Jloops=10 `
+  -l results\user-query-50.jtl -e -o reports\user-query-50
+```
+

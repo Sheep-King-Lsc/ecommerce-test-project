@@ -31,3 +31,7 @@ Thumbs.db
 
 # 测试运行产物（每次执行重新生成，不纳入版本管理）
 ui-automation/reports/
+
+# 性能测试运行产物（jtl 原始结果 / HTML 报告 / 运行日志）
+performance-test/reports/
+performance-test/results/
